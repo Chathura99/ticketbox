@@ -1,0 +1,68 @@
+name: ticketbox
+description: A Flutter app for ticket booking with social login and OTP verification.
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  riverpod: ^2.4.0
+  flutter_riverpod: ^2.4.0
+  riverpod_generator: ^2.3.0
+
+  # API & Networking
+  dio: ^5.3.0
+  retrofit: ^4.1.0
+
+  # Serialization
+  json_serializable: ^6.7.0
+  json_annotation: ^4.9.0
+
+  # UI/UX
+  cupertino_icons: ^1.0.2
+  google_fonts: ^6.1.0
+
+  # Navigation
+  go_router: ^10.2.0
+
+  # Logging
+  logger: ^2.1.0
+
+  # Utils
+  intl: ^0.18.1
+  connectivity_plus: ^5.0.1
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.6
+  retrofit_generator: ^8.1.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  fonts:
+    - family: AppFont
+      fonts:
+        - asset: assets/fonts/Poppins,Roboto/Poppins/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins,Roboto/Poppins/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins,Roboto/Poppins/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins,Roboto/Poppins/Poppins-Bold.ttf
+          weight: 700
