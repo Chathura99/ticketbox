@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../config/theme/app_theme.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -48,7 +50,7 @@ class _SplashScreenState extends State<SplashScreen> {
             Text(
               'TicketBox',
               style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                    color: const Color(0xFF212121),
+                    color: AppTheme.textPrimary,
                   ),
             ),
           ],

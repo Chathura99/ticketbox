@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../config/theme/app_theme.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -27,7 +28,7 @@ class WelcomeScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.displayLarge?.copyWith(
                       fontSize: 48,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF7C3AED),
+                      color: AppTheme.primaryColor,
                     ),
               ),
               const SizedBox(height: 32),
@@ -39,7 +40,7 @@ class WelcomeScreen extends StatelessWidget {
                 height: 56,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1E88E5),
+                    backgroundColor: AppTheme.primaryColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),

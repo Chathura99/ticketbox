@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 // ignore: avoid_classes_with_only_static_members
 class AppTheme {
   // Colors
-  static const Color primaryColor = Color(0xFF1E88E5);
+  static const Color primaryColor = Color(0xFF7C3AED);
   static const Color primaryDark = Color(0xFF1565C0);
   static const Color accentColor = Color(0xFF7C3AED);
   static const Color backgroundColor = Color(0xFFFAFAFA);
