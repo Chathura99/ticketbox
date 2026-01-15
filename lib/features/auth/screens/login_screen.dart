@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,27 +32,40 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  void _handleLogin() {
+  void _handleLogin() async {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
 
     if (email.isEmpty || password.isEmpty) {
+      if (!mounted) {
+        return;
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please fill all fields')),
       );
       return;
     }
 
-    ref.read(authProvider.notifier).login(email, password).then((_) {
+    try {
+      await ref.read(authProvider.notifier).login(email, password);
+
+      if (!mounted) {
+        return;
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Login successful')),
       );
-      // Navigate to home or next screen
-    }).catchError((e) {
+
+      // Navigate to OTP verification for demo
+      unawaited(context.pushNamed('otp-verification', extra: '+94715567888'));
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Login failed: $e')),
       );
-    });
+    }
   }
 
   void _handleSocialLogin(String provider) {
@@ -177,11 +192,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           )
                         : Text(
                             'Login',
-                            style:
-                                Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineSmall
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
                           ),
                   ),
                 ),
@@ -189,36 +206,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 // Divider
                 Row(
                   children: [
-                    Expanded(child: Container(height: 1, color: Colors.grey.shade300)),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(
-                        'Or continue with',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ),
-                    Expanded(child: Container(height: 1, color: Colors.grey.shade300)),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                // Social Login Buttons
-                Row(
-                  children: [
                     Expanded(
-                      child: _SocialLoginButton(
-                        icon: Icons.g_translate,
-                        label: 'Google',
-                        onPressed: () => _handleSocialLogin('Google'),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
+                        child:
+                            Container(height: 1, color: Colors.grey.shade300)),
                     Expanded(
-                      child: _SocialLoginButton(
-                        icon: Icons.apple,
-                        label: 'Apple',
-                        onPressed: () => _handleSocialLogin('Apple'),
-                      ),
-                    ),
+                        child:
+                            Container(height: 1, color: Colors.grey.shade300)),
                   ],
                 ),
                 const SizedBox(height: 24),
@@ -233,10 +226,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         TextSpan(
                           text: 'Sign Up',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: AppTheme.primaryColor,
-                                fontWeight: FontWeight.w600,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: AppTheme.primaryColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                         ),
                       ],
                     ),
@@ -252,7 +246,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 }
 
 class _SocialLoginButton extends StatelessWidget {
-
   const _SocialLoginButton({
     required this.icon,
     required this.label,
@@ -264,15 +257,15 @@ class _SocialLoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => OutlinedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon),
-      label: Text(label),
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+        onPressed: onPressed,
+        icon: Icon(icon),
+        label: Text(label),
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          side: BorderSide(color: Colors.grey.shade300),
         ),
-        side: BorderSide(color: Colors.grey.shade300),
-      ),
-    );
+      );
 }

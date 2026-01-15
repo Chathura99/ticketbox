@@ -10,14 +10,17 @@ final authRepositoryProvider = Provider((ref) {
 });
 
 class AuthRepository {
-
   AuthRepository(this._apiService);
   final AuthApiService _apiService;
 
   Future<LoginResponse> login(String email, String password) async {
     try {
-      final request = LoginRequest(email: email, password: password);
-      return await _apiService.login(request);
+      // final request = LoginRequest(email: email, password: password);
+      // return await _apiService.login(request);
+      // Sample response for debugging
+      final response = LoginResponse(
+          token: 'sample_token', user: User(id: '1', email: email));
+      return response;
     } catch (e) {
       rethrow;
     }
